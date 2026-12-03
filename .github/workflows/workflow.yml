@@ -63,7 +63,7 @@ jobs:
               run: npm run coverage
 
             - name: upload artifatcs | test results
-              if: steps.node-coverage.outcome=='success' || steps.node-covergae.outcome=='failure' 
+              if: failure() && (steps.node-coverage.outcome=='success' || steps.node-covergae.outcome=='failure')
               uses: actions/upload-artifact@v7
               with:
                 name: coverage-results

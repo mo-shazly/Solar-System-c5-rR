@@ -1,2 +1,7 @@
 if condition
 continue on error
+
+if success()
+if failure()
+if canceled()
+if always()
