@@ -1,0 +1,34 @@
+name: Solar System Workflow
+
+on:
+    workflow_dispatch:
+    push:
+        branches:
+            - main
+            - 'feature/*'
+
+jobs:
+    unit-testing:
+        name: unit-testing
+        strategy:
+            matrix:
+                os: [ubuntu-latest,macos-latest]
+                node_version: [18,20,24]
+
+        runs-on: ${{ matrix.os }}
+
+        steps:
+            - name: checkout
+              uses: actions/checkout@v7.0.1
+
+            - name: setup node
+              uses: actions/setup-node@v7
+              with:
+               node-version: ${{ matrix.node_version }}
+
+            - name: install npm
+              run: npm install
+
+            - name: run unit testing
+              run: npm test
+
